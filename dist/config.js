@@ -11,7 +11,7 @@ window.WEDDING = {
     {side:'bride',role:'아버지',name:'김현덕',phone:'01000000005',bank:'하나은행',account:'000-000000-00005'},
     {side:'bride',role:'어머니',name:'조천명',phone:'01000000006',bank:'농협은행',account:'000-0000-000006'}
   ],
-  // 샘플 사진 20칸: assets/gallery/photo-01.jpg ~ photo-20.jpg를 실제 사진으로 교체하세요.
+  // 샘플 사진 21칸: assets/gallery/photo-01.jpg ~ photo-21.jpg를 실제 사진으로 교체하세요.
   photos: [
     'assets/gallery/photo-01.jpg',
     'assets/gallery/photo-02.jpg',
@@ -32,6 +32,7 @@ window.WEDDING = {
     'assets/gallery/photo-17.jpg',
     'assets/gallery/photo-18.jpg',
     'assets/gallery/photo-19.jpg',
-    'assets/gallery/photo-20.jpg'
+    'assets/gallery/photo-20.jpg',
+    'assets/gallery/photo-21.jpg'
   ]
 };
