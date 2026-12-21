@@ -1,36 +1,277 @@
-'use strict';
+"use strict";
 const config = window.WEDDING;
 const $ = (s) => document.querySelector(s);
 let toastTimer;
-function toast(message) { $('#toast').textContent=message; $('#toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),3000); }
-async function copy(text) { try { await navigator.clipboard.writeText(text);toast('복사되었습니다.'); } catch { const field=document.createElement('textarea');field.value=text;field.style.position='fixed';field.style.opacity='0';document.body.append(field);field.select();const ok=document.execCommand('copy');field.remove();toast(ok?'복사되었습니다.':'복사하지 못했습니다. 길게 눌러 복사해 주세요.'); } }
-const desktop=matchMedia('(min-width:768px)');
-function restrict(){ if(desktop.matches){document.querySelectorAll('dialog[open]').forEach(d=>d.close());$('#desktop-dialog').showModal();}else if($('#desktop-dialog').open)$('#desktop-dialog').close(); }
-restrict();desktop.addEventListener('change',restrict);$('#desktop-confirm').onclick=()=>$('#desktop-dialog').close();
-$('#desktop-dialog').addEventListener('cancel',e=>e.preventDefault());
+function toast(message) {
+  $("#toast").textContent = message;
+  $("#toast").classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $("#toast").classList.remove("show"), 3000);
+}
+async function copy(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    toast("복사되었습니다.");
+  } catch {
+    const field = document.createElement("textarea");
+    field.value = text;
+    field.style.position = "fixed";
+    field.style.opacity = "0";
+    document.body.append(field);
+    field.select();
+    const ok = document.execCommand("copy");
+    field.remove();
+    toast(
+      ok ? "복사되었습니다." : "복사하지 못했습니다. 길게 눌러 복사해 주세요.",
+    );
+  }
+}
+const desktop = matchMedia("(min-width:768px)");
+function restrict() {
+  if (desktop.matches) {
+    document.querySelectorAll("dialog[open]").forEach((d) => d.close());
+    $("#desktop-dialog").showModal();
+  } else if ($("#desktop-dialog").open) $("#desktop-dialog").close();
+}
+restrict();
+desktop.addEventListener("change", restrict);
+$("#desktop-confirm").onclick = () => $("#desktop-dialog").close();
+$("#desktop-dialog").addEventListener("cancel", (e) => e.preventDefault());
 // February 2027 begins on Monday, with 28 days.
-$('#calendar-days').append(document.createElement('span'));
-for(let day=1;day<=28;day++){const cell=document.createElement('span');cell.textContent=day;if(day%7===0)cell.classList.add('sunday');if(day===13){cell.classList.add('wedding');cell.setAttribute('aria-label','2월 13일 토요일, 결혼식');}$('#calendar-days').append(cell);}
-const weddingTime=new Date('2027-02-13T17:00:00+09:00').getTime();
-function countdown(){const diff=weddingTime-Date.now();const t=Math.max(0,Math.floor(diff/1000));const values=[Math.floor(t/86400),Math.floor(t/3600)%24,Math.floor(t/60)%60,t%60];$('#dday').textContent=diff>0?`${Math.ceil(diff/86400000)}일`:'오늘부터 함께';$('#countdown').innerHTML=values.map((n,i)=>`${i?'<i>:</i>':''}<div><strong>${String(n).padStart(2,'0')}</strong><small>${['DAYS','HOURS','MIN','SEC'][i]}</small></div>`).join('');if(diff<=0)$('#countdown').setAttribute('aria-label','예식이 시작되었습니다');}
-countdown();setInterval(countdown,1000);
-$('#calendar-save').onclick=()=>{const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Yunseok Joeun//Wedding//KO','BEGIN:VEVENT','UID:yunseok-joeun-20270213@wedding','DTSTAMP:20261028T000000Z','DTSTART:20270213T080000Z','DTEND:20270213T100000Z','SUMMARY:최윤석 ♥ 김조은 결혼식','LOCATION:더채플앳 대치 1F 서울특별시 강남구 영동대로 318','END:VEVENT','END:VCALENDAR'].join('\r\n');const url=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='윤석과조은-결혼식.ics';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
-let activePhoto=0,swipeStart=null;
-function renderPhoto(){const img=$('#large-photo');img.src=config.photos[activePhoto];img.alt=`웨딩앨범 샘플 사진 ${activePhoto+1}`;$('#photo-index').textContent=`${activePhoto+1} / ${config.photos.length}`;}
-function move(delta){activePhoto=(activePhoto+delta+config.photos.length)%config.photos.length;renderPhoto();}
-config.photos.forEach((src,index)=>{const button=document.createElement('button');button.setAttribute('aria-label',`샘플 사진 ${index+1} 크게 보기`);const img=document.createElement('img');img.src=src;img.alt=`웨딩 무드 샘플 ${index+1}`;img.loading='lazy';button.append(img);button.onclick=()=>{activePhoto=index;renderPhoto();$('#lightbox').showModal();};$('#gallery-grid').append(button);});
-$('#prev').onclick=()=>move(-1);$('#next').onclick=()=>move(1);
-$('.lightbox-stage').addEventListener('touchstart',e=>{swipeStart={x:e.changedTouches[0].clientX,y:e.changedTouches[0].clientY};},{passive:true});
-$('.lightbox-stage').addEventListener('touchend',e=>{if(!swipeStart)return;const dx=e.changedTouches[0].clientX-swipeStart.x,dy=e.changedTouches[0].clientY-swipeStart.y;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))move(dx>0?-1:1);swipeStart=null;},{passive:true});
-$('#lightbox').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1);});
-for(const dialog of document.querySelectorAll('dialog')){dialog.querySelector('.close')?.addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>{document.body.style.overflow=document.querySelector('dialog[open]')?'hidden':'';});}
-const observer=new MutationObserver(()=>document.body.style.overflow=document.querySelector('dialog[open]')?'hidden':'');document.querySelectorAll('dialog').forEach(d=>observer.observe(d,{attributes:true,attributeFilter:['open']}));
-for(const side of ['groom','bride']){const detail=document.createElement('details');const summary=document.createElement('summary');summary.textContent=side==='groom'?'신랑측 계좌번호':'신부측 계좌번호';detail.append(summary);for(const person of config.people.filter(p=>p.side===side)){const row=document.createElement('div');row.className='account-row';const label=document.createElement('div');label.append(`${person.role} ${person.name}`);const small=document.createElement('small');small.textContent=`${person.bank} ${person.account}`;label.append(small);const button=document.createElement('button');button.textContent='복사';button.setAttribute('aria-label',`${person.name} 계좌번호 복사`);button.onclick=()=>copy(`${person.bank} ${person.account} ${person.name}`);row.append(label,button);detail.append(row);}$('#accounts').append(detail);}
-config.people.forEach(p=>{const row=document.createElement('div');row.className='contact-row';const label=document.createElement('span');const role=document.createElement('small');role.textContent=p.role.includes('신')?p.role:`${p.side==='groom'?'신랑':'신부'} ${p.role}`;label.append(role,` ${p.name}`);const link=document.createElement('a');link.href=`tel:${p.phone}`;link.textContent='전화하기';link.setAttribute('aria-label',`${p.name}에게 전화하기 (테스트 번호)`);row.append(label,link);$('#contacts').append(row);});
-$('#contact-open').onclick=()=>$('#contact-dialog').showModal();
-$('#copy-address').onclick=()=>copy(config.venue.address);$('#copy-link').onclick=()=>copy(location.href.split('#')[0]);
-function kakaoReady(){if(!config.kakaoKey||config.kakaoKey.startsWith('YOUR_'))return false;if(!window.Kakao)return false;if(!Kakao.isInitialized())Kakao.init(config.kakaoKey);return true;}
-if(config.kakaoKey&&!config.kakaoKey.startsWith('YOUR_')){const script=document.createElement('script');script.src='https://t1.kakaocdn.net/kakao_js_sdk/2.8.4/kakao.min.js';document.head.append(script);}
-$('#kakao-share').onclick=async()=>{const url=location.href.split('#')[0];if(kakaoReady()){try{Kakao.Share.sendDefault({objectType:'feed',content:{title:'최윤석 ♥ 김조은 결혼합니다',description:'2027년 2월 13일 토요일 오후 5시 · 더채플앳 대치 1F',imageUrl:new URL(config.photos[0],location.href).href,link:{mobileWebUrl:url,webUrl:url}},buttons:[{title:'청첩장 보기',link:{mobileWebUrl:url,webUrl:url}}]});return;}catch{toast('카카오 공유 설정을 확인해 주세요.');}}if(navigator.share){try{await navigator.share({title:'윤석과 조은의 결혼식',text:'2027. 02. 13. 오후 5시 · 더채플앳 대치 1F',url});}catch(e){if(e.name!=='AbortError')copy(url);}}else{await copy(url);toast('링크를 복사했어요. 카카오톡에 붙여넣어 주세요.');}};
-$('#naver').onclick=()=>{const {lat,lng,name,address}=config.venue;location.href=lat&&lng?`nmap://navigation?dlat=${lat}&dlng=${lng}&dname=${encodeURIComponent(name)}&appname=${encodeURIComponent(location.origin)}`:`nmap://search?query=${encodeURIComponent(address+' '+name)}&appname=${encodeURIComponent(location.origin)}`;toast('앱이 열리지 않으면 위 약도의 지도 링크를 이용해 주세요.');};
-$('#kakao-navi').onclick=()=>{const {lat,lng,name,address}=config.venue;if(kakaoReady()&&lat&&lng){Kakao.Navi.start({name,x:lng,y:lat,coordType:'wgs84'});}else{window.open('https://map.kakao.com/link/search/'+encodeURIComponent(address+' '+name),'_blank','noopener');}};
+$("#calendar-days").append(document.createElement("span"));
+for (let day = 1; day <= 28; day++) {
+  const cell = document.createElement("span");
+  cell.textContent = day;
+  if (day % 7 === 0) cell.classList.add("sunday");
+  if (day === 13) {
+    cell.classList.add("wedding");
+    cell.setAttribute("aria-label", "2월 13일 토요일, 결혼식");
+  }
+  $("#calendar-days").append(cell);
+}
+const weddingTime = new Date("2027-02-13T17:00:00+09:00").getTime();
+function countdown() {
+  const diff = weddingTime - Date.now();
+  const t = Math.max(0, Math.floor(diff / 1000));
+  const values = [
+    Math.floor(t / 86400),
+    Math.floor(t / 3600) % 24,
+    Math.floor(t / 60) % 60,
+    t % 60,
+  ];
+  $("#dday").textContent =
+    diff > 0 ? `${Math.ceil(diff / 86400000)}일` : "오늘부터 함께";
+  $("#countdown").innerHTML = values
+    .map(
+      (n, i) =>
+        `${i ? "<i>:</i>" : ""}<div><strong>${String(n).padStart(2, "0")}</strong><small>${["DAYS", "HOURS", "MIN", "SEC"][i]}</small></div>`,
+    )
+    .join("");
+  if (diff <= 0)
+    $("#countdown").setAttribute("aria-label", "예식이 시작되었습니다");
+}
+countdown();
+setInterval(countdown, 1000);
+$("#calendar-save").onclick = () => {
+  const ics = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Yunseok Joeun//Wedding//KO",
+    "BEGIN:VEVENT",
+    "UID:yunseok-joeun-20270213@wedding",
+    "DTSTAMP:20261028T000000Z",
+    "DTSTART:20270213T080000Z",
+    "DTEND:20270213T100000Z",
+    "SUMMARY:최윤석 ♥ 김조은 결혼식",
+    "LOCATION:더채플앳 대치 1F 서울특별시 강남구 영동대로 318",
+    "END:VEVENT",
+    "END:VCALENDAR",
+  ].join("\r\n");
+  const url = URL.createObjectURL(
+    new Blob([ics], { type: "text/calendar;charset=utf-8" }),
+  );
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "윤석과조은-결혼식.ics";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+const galleryPhotos = config.photos.slice(0, 20);
+let activePhoto = 0,
+  swipeStart = null;
+function renderPhoto() {
+  const img = $("#large-photo");
+  img.src = galleryPhotos[activePhoto];
+  img.alt = `웨딩앨범 샘플 사진 ${activePhoto + 1}`;
+  $("#photo-index").textContent =
+    `${activePhoto + 1} / ${galleryPhotos.length}`;
+}
+function move(delta) {
+  activePhoto =
+    (activePhoto + delta + galleryPhotos.length) % galleryPhotos.length;
+  renderPhoto();
+}
+$("#gallery-cover-image").src = galleryPhotos[11];
+$("#gallery-record-image").src = galleryPhotos[11];
+$("#gallery-cover").onclick = () => {
+  activePhoto = 0;
+  renderPhoto();
+  $("#lightbox").showModal();
+};
+$(".lightbox-stage").addEventListener(
+  "touchstart",
+  (e) => {
+    swipeStart = {
+      x: e.changedTouches[0].clientX,
+      y: e.changedTouches[0].clientY,
+    };
+  },
+  { passive: true },
+);
+$(".lightbox-stage").addEventListener(
+  "touchend",
+  (e) => {
+    if (!swipeStart) return;
+    const dx = e.changedTouches[0].clientX - swipeStart.x,
+      dy = e.changedTouches[0].clientY - swipeStart.y;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) move(dx > 0 ? -1 : 1);
+    swipeStart = null;
+  },
+  { passive: true },
+);
+$("#lightbox").addEventListener("keydown", (e) => {
+  if (e.key === "ArrowLeft") move(-1);
+  if (e.key === "ArrowRight") move(1);
+});
+for (const dialog of document.querySelectorAll("dialog")) {
+  dialog
+    .querySelector(".close")
+    ?.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("close", () => {
+    document.body.style.overflow = document.querySelector("dialog[open]")
+      ? "hidden"
+      : "";
+  });
+}
+const observer = new MutationObserver(
+  () =>
+    (document.body.style.overflow = document.querySelector("dialog[open]")
+      ? "hidden"
+      : ""),
+);
+document
+  .querySelectorAll("dialog")
+  .forEach((d) =>
+    observer.observe(d, { attributes: true, attributeFilter: ["open"] }),
+  );
+for (const side of ["groom", "bride"]) {
+  const detail = document.createElement("details");
+  const summary = document.createElement("summary");
+  summary.textContent =
+    side === "groom" ? "신랑측 계좌번호" : "신부측 계좌번호";
+  detail.append(summary);
+  for (const person of config.people.filter((p) => p.side === side)) {
+    const row = document.createElement("div");
+    row.className = "account-row";
+    const label = document.createElement("div");
+    label.append(`${person.role} ${person.name}`);
+    const small = document.createElement("small");
+    small.textContent = `${person.bank} ${person.account}`;
+    label.append(small);
+    const button = document.createElement("button");
+    button.textContent = "복사";
+    button.setAttribute("aria-label", `${person.name} 계좌번호 복사`);
+    button.onclick = () =>
+      copy(`${person.bank} ${person.account} ${person.name}`);
+    row.append(label, button);
+    detail.append(row);
+  }
+  $("#accounts").append(detail);
+}
+config.people.forEach((p) => {
+  const row = document.createElement("div");
+  row.className = "contact-row";
+  const label = document.createElement("span");
+  const role = document.createElement("small");
+  role.textContent = p.role.includes("신")
+    ? p.role
+    : `${p.side === "groom" ? "신랑" : "신부"} ${p.role}`;
+  label.append(role, ` ${p.name}`);
+  const link = document.createElement("a");
+  link.href = `tel:${p.phone}`;
+  link.textContent = "전화하기";
+  link.setAttribute("aria-label", `${p.name}에게 전화하기 (테스트 번호)`);
+  row.append(label, link);
+  $("#contacts").append(row);
+});
+$("#contact-open").onclick = () => $("#contact-dialog").showModal();
+$("#copy-address").onclick = () => copy(config.venue.address);
+$("#copy-link").onclick = () => copy(location.href.split("#")[0]);
+function kakaoReady() {
+  if (!config.kakaoKey || config.kakaoKey.startsWith("YOUR_")) return false;
+  if (!window.Kakao) return false;
+  if (!Kakao.isInitialized()) Kakao.init(config.kakaoKey);
+  return true;
+}
+if (config.kakaoKey && !config.kakaoKey.startsWith("YOUR_")) {
+  const script = document.createElement("script");
+  script.src = "https://t1.kakaocdn.net/kakao_js_sdk/2.8.4/kakao.min.js";
+  document.head.append(script);
+}
+$("#kakao-share").onclick = async () => {
+  const url = location.href.split("#")[0];
+  if (kakaoReady()) {
+    try {
+      Kakao.Share.sendDefault({
+        objectType: "feed",
+        content: {
+          title: "최윤석 ♥ 김조은 결혼합니다",
+          description: "2027년 2월 13일 토요일 오후 5시 · 더채플앳 대치 1F",
+          imageUrl: new URL(config.photos[0], location.href).href,
+          link: { mobileWebUrl: url, webUrl: url },
+        },
+        buttons: [
+          { title: "청첩장 보기", link: { mobileWebUrl: url, webUrl: url } },
+        ],
+      });
+      return;
+    } catch {
+      toast("카카오 공유 설정을 확인해 주세요.");
+    }
+  }
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: "윤석과 조은의 결혼식",
+        text: "2027. 02. 13. 오후 5시 · 더채플앳 대치 1F",
+        url,
+      });
+    } catch (e) {
+      if (e.name !== "AbortError") copy(url);
+    }
+  } else {
+    await copy(url);
+    toast("링크를 복사했어요. 카카오톡에 붙여넣어 주세요.");
+  }
+};
+$("#naver").onclick = () => {
+  const { lat, lng, name, address } = config.venue;
+  location.href =
+    lat && lng
+      ? `nmap://navigation?dlat=${lat}&dlng=${lng}&dname=${encodeURIComponent(name)}&appname=${encodeURIComponent(location.origin)}`
+      : `nmap://search?query=${encodeURIComponent(address + " " + name)}&appname=${encodeURIComponent(location.origin)}`;
+  toast("앱이 열리지 않으면 위 약도의 지도 링크를 이용해 주세요.");
+};
+$("#kakao-navi").onclick = () => {
+  const { lat, lng, name, address } = config.venue;
+  if (kakaoReady() && lat && lng) {
+    Kakao.Navi.start({ name, x: lng, y: lat, coordType: "wgs84" });
+  } else {
+    window.open(
+      "https://map.kakao.com/link/search/" +
+        encodeURIComponent(address + " " + name),
+      "_blank",
+      "noopener",
+    );
+  }
+};
