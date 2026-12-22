@@ -237,15 +237,18 @@ for (const side of ["groom", "bride"]) {
     row.className = "account-row";
     const label = document.createElement("div");
     label.append(`${person.role} ${person.name}`);
-    const small = document.createElement("small");
-    small.textContent = `${person.bank} ${person.account}`;
-    label.append(small);
-    const button = document.createElement("button");
-    button.textContent = "복사";
-    button.setAttribute("aria-label", `${person.name} 계좌번호 복사`);
-    button.onclick = () =>
-      copy(`${person.bank} ${person.account} ${person.name}`);
-    row.append(label, button);
+    row.append(label);
+    if (person.bank && person.account) {
+      const small = document.createElement("small");
+      small.textContent = `${person.bank} ${person.account}`;
+      label.append(small);
+      const button = document.createElement("button");
+      button.textContent = "복사";
+      button.setAttribute("aria-label", `${person.name} 계좌번호 복사`);
+      button.onclick = () =>
+        copy(`${person.bank} ${person.account} ${person.name}`);
+      row.append(button);
+    }
     detail.append(row);
   }
   $("#accounts").append(detail);
@@ -259,6 +262,9 @@ function createContactRow(p) {
     ? p.role
     : `${p.side === "groom" ? "신랑" : "신부"} ${p.role}`;
   label.append(role, ` ${p.name}`);
+  row.append(label);
+  if (p.role !== "신랑" || !p.phone) return row;
+
   const actions = document.createElement("div");
   actions.className = "contact-actions";
   const phoneIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z" /></svg>';
@@ -274,7 +280,7 @@ function createContactRow(p) {
     link.innerHTML = icon;
     actions.append(link);
   }
-  row.append(label, actions);
+  row.append(actions);
   return row;
 }
 for (const [side, title, role] of [
