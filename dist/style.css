@@ -112,7 +112,7 @@ h1 {
 }
 .hero-photo {
   position: relative;
-  height: calc(100svh - var(--bottom-nav-height));
+  height: var(--hero-photo-height, calc(100svh - var(--bottom-nav-height)));
   margin: 0;
   overflow: hidden;
   background: #1d1d1d;
@@ -834,10 +834,31 @@ dialog p {
   white-space: nowrap;
 }
 .contact-row a {
-  padding: 6px 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 8px;
   background: #eceee2;
   border-radius: 4px;
-  font-size: 11px;
+}
+.contact-actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 6px;
+}
+.contact-row svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#contact-dialog .close {
+  outline: none;
 }
 #lightbox {
   position: fixed;
@@ -875,24 +896,19 @@ dialog p {
 }
 .lightbox-stage {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  inset: calc(56px + env(safe-area-inset-top)) 16px
+    calc(56px + env(safe-area-inset-bottom));
+  max-width: 480px;
+  max-height: 720px;
+  margin: auto;
   touch-action: pan-y;
 }
 .lightbox-stage img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-.lightbox-stage img.is-landscape {
-  position: absolute;
-  top: 50%;
-  height: auto;
-  transform: translateY(-50%);
   object-fit: contain;
+  object-position: center;
 }
 #photo-index {
   position: absolute;

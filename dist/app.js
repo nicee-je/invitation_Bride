@@ -14,6 +14,19 @@ function syncBottomNavHeight() {
 }
 new ResizeObserver(syncBottomNavHeight).observe(bottomNav);
 syncBottomNavHeight();
+let heroViewportWidth = window.innerWidth;
+function lockHeroPhotoHeight() {
+  document.documentElement.style.setProperty(
+    "--hero-photo-height",
+    `${Math.max(0, window.innerHeight - bottomNav.getBoundingClientRect().height)}px`,
+  );
+}
+lockHeroPhotoHeight();
+window.addEventListener("resize", () => {
+  if (window.innerWidth === heroViewportWidth) return;
+  heroViewportWidth = window.innerWidth;
+  lockHeroPhotoHeight();
+});
 let toastTimer;
 function toast(message) {
   $("#toast").textContent = message;
@@ -134,10 +147,6 @@ for (const event of ["play", "playing", "pause", "ended", "error"]) {
   music.addEventListener(event, updateMusicButton);
 }
 const galleryPhotos = config.photos.slice(0, 20);
-$("#large-photo").addEventListener("load", (event) => {
-  const img = event.currentTarget;
-  img.classList.toggle("is-landscape", img.naturalWidth > img.naturalHeight);
-});
 let activePhoto = 0,
   swipeStart = null;
 function renderPhoto() {
@@ -241,11 +250,22 @@ config.people.forEach((p) => {
     ? p.role
     : `${p.side === "groom" ? "신랑" : "신부"} ${p.role}`;
   label.append(role, ` ${p.name}`);
-  const link = document.createElement("a");
-  link.href = `tel:${p.phone}`;
-  link.textContent = "전화하기";
-  link.setAttribute("aria-label", `${p.name}에게 전화하기 (테스트 번호)`);
-  row.append(label, link);
+  const actions = document.createElement("div");
+  actions.className = "contact-actions";
+  const phoneIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z" /></svg>';
+  const messageIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a3 3 0 0 1-3 3H8l-5 4V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3zM7 8h10M7 12h7" /></svg>';
+  for (const [scheme, actionLabel, icon] of [
+    ["tel", "전화하기", phoneIcon],
+    ["sms", "문자 보내기", messageIcon],
+  ]) {
+    const link = document.createElement("a");
+    link.href = `${scheme}:${p.phone}`;
+    link.setAttribute("aria-label", `${p.name}에게 ${actionLabel}`);
+    link.title = actionLabel;
+    link.innerHTML = icon;
+    actions.append(link);
+  }
+  row.append(label, actions);
   $("#contacts").append(row);
 });
 $("#contact-open").onclick = () => $("#contact-dialog").showModal();
@@ -270,7 +290,7 @@ $("#kakao-share").onclick = async () => {
         content: {
           title: "최윤석 ♥ 김조은 결혼합니다",
           description: "2027년 2월 13일 토요일 오후 5시 · 더채플앳 대치 1F",
-          imageUrl: new URL(config.photos[1], location.href).href,
+          imageUrl: new URL(config.photos[13], location.href).href,
           link: { mobileWebUrl: url, webUrl: url },
         },
         buttons: [
