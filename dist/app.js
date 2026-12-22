@@ -1,4 +1,8 @@
 "use strict";
+document.addEventListener("contextmenu", (event) => event.preventDefault());
+document.addEventListener("keydown", (event) => {
+  if (event.key === "F12") event.preventDefault();
+});
 const config = window.WEDDING;
 const $ = (s) => document.querySelector(s);
 let toastTimer;
