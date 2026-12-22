@@ -1,7 +1,7 @@
 // 실제 배포 전 사진, 전화번호, 계좌번호, 카카오 앱 키를 변경하세요.
 window.WEDDING = {
   demo: true,
-  kakaoKey: "YOUR_KAKAO_JAVASCRIPT_KEY",
+  kakaoKey: "bfe69d03e50aa86f1f83c392bb512306",
   venue: {
     name: "더채플앳 대치 1F",
     address: "서울특별시 강남구 영동대로 318",

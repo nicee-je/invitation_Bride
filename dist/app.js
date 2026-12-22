@@ -11,22 +11,23 @@ function syncBottomNavHeight() {
     "--bottom-nav-height",
     `${bottomNav.getBoundingClientRect().height}px`,
   );
+  syncHeroPhotoHeight();
 }
 new ResizeObserver(syncBottomNavHeight).observe(bottomNav);
 syncBottomNavHeight();
-let heroViewportWidth = window.innerWidth;
-function lockHeroPhotoHeight() {
+function syncHeroPhotoHeight() {
+  const viewport = window.visualViewport;
+  const viewportHeight = viewport?.height || window.innerHeight;
   document.documentElement.style.setProperty(
     "--hero-photo-height",
-    `${Math.max(0, window.innerHeight - bottomNav.getBoundingClientRect().height)}px`,
+    `${Math.max(0, viewportHeight - bottomNav.getBoundingClientRect().height)}px`,
   );
+  document.documentElement.style.setProperty("--visible-height", `${viewportHeight}px`);
+  document.documentElement.style.setProperty("--visible-top", `${viewport?.offsetTop || 0}px`);
 }
-lockHeroPhotoHeight();
-window.addEventListener("resize", () => {
-  if (window.innerWidth === heroViewportWidth) return;
-  heroViewportWidth = window.innerWidth;
-  lockHeroPhotoHeight();
-});
+window.addEventListener("resize", syncHeroPhotoHeight);
+window.visualViewport?.addEventListener("resize", syncHeroPhotoHeight);
+window.visualViewport?.addEventListener("scroll", syncHeroPhotoHeight);
 let toastTimer;
 function toast(message) {
   $("#toast").textContent = message;
@@ -241,7 +242,7 @@ for (const side of ["groom", "bride"]) {
   }
   $("#accounts").append(detail);
 }
-config.people.forEach((p) => {
+function createContactRow(p) {
   const row = document.createElement("div");
   row.className = "contact-row";
   const label = document.createElement("span");
@@ -266,8 +267,25 @@ config.people.forEach((p) => {
     actions.append(link);
   }
   row.append(label, actions);
-  $("#contacts").append(row);
-});
+  return row;
+}
+for (const [side, title, role] of [
+  ["groom", "신랑 혼주", "신랑"],
+  ["bride", "신부 혼주", "신부"],
+]) {
+  const people = config.people.filter((person) => person.side === side);
+  const couple = people.find((person) => person.role === role);
+  if (couple) $("#contacts").append(createContactRow(couple));
+  const parents = people.filter((person) => person.role === "아버지" || person.role === "어머니");
+  if (parents.length) {
+    const group = document.createElement("details");
+    group.className = "contact-group";
+    const summary = document.createElement("summary");
+    summary.textContent = title;
+    group.append(summary, ...parents.map(createContactRow));
+    $("#contacts").append(group);
+  }
+}
 $("#contact-open").onclick = () => $("#contact-dialog").showModal();
 $("#copy-address").onclick = () => copy(config.venue.address);
 function kakaoReady() {
@@ -282,7 +300,7 @@ if (config.kakaoKey && !config.kakaoKey.startsWith("YOUR_")) {
   document.head.append(script);
 }
 $("#kakao-share").onclick = async () => {
-  const url = location.href.split("#")[0];
+  const url = "https://invitation-yunseok.vercel.app/";
   if (kakaoReady()) {
     try {
       Kakao.Share.sendDefault({
@@ -290,11 +308,14 @@ $("#kakao-share").onclick = async () => {
         content: {
           title: "최윤석 ♥ 김조은 결혼합니다",
           description: "2027년 2월 13일 토요일 오후 5시 · 더채플앳 대치 1F",
-          imageUrl: new URL(config.photos[13], location.href).href,
+          imageUrl: new URL(config.photos[13], url).href,
+          imageWidth: 1059,
+          imageHeight: 1600,
           link: { mobileWebUrl: url, webUrl: url },
         },
         buttons: [
           { title: "청첩장 보기", link: { mobileWebUrl: url, webUrl: url } },
+          { title: "위치 보기", link: { mobileWebUrl: `${url}#location`, webUrl: `${url}#location` } },
         ],
       });
       return;

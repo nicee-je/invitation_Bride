@@ -825,6 +825,33 @@ dialog p {
   padding: 12px 0;
   font-size: 12px;
 }
+.contact-group summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 60px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+  list-style: none;
+}
+.contact-group summary::-webkit-details-marker {
+  display: none;
+}
+.contact-group summary::after {
+  content: "⌄";
+  color: var(--olive);
+  font-size: 20px;
+  transition: transform 0.2s;
+}
+.contact-group[open] summary::after {
+  transform: rotate(180deg);
+}
+.contact-group .contact-row {
+  padding-left: 12px;
+}
 .contact-row small {
   color: var(--muted);
   font-size: 10px;
@@ -862,12 +889,12 @@ dialog p {
 }
 #lightbox {
   position: fixed;
-  inset: 0;
+  inset: var(--visible-top, 0px) 0 auto;
   margin: 0;
   max-width: 100vw;
   width: 100vw;
-  height: 100dvh;
-  max-height: 100dvh;
+  height: var(--visible-height, 100dvh);
+  max-height: var(--visible-height, 100dvh);
   border-radius: 0;
   background: #20251f;
   color: white;
