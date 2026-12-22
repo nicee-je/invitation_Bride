@@ -784,9 +784,15 @@ dialog p {
   border-radius: 0;
   background: #20251f;
   color: white;
-  padding: 65px 0 25px;
+  padding: calc(56px + env(safe-area-inset-top)) 0
+    calc(12px + env(safe-area-inset-bottom));
+}
+#lightbox[open] {
+  display: flex;
+  flex-direction: column;
 }
 #lightbox .close {
+  top: calc(8px + env(safe-area-inset-top));
   color: white;
   font-size: 32px;
   outline: none;
@@ -797,7 +803,8 @@ dialog p {
 }
 .lightbox-stage {
   position: relative;
-  height: 75%;
+  flex: 1;
+  min-height: 0;
   display: flex;
   align-items: center;
   touch-action: pan-y;
@@ -808,13 +815,15 @@ dialog p {
   object-fit: contain;
 }
 #photo-index {
+  flex-shrink: 0;
   font-family: var(--eng);
   font-size: 23px;
-  margin-top: 16px;
+  margin-top: 8px;
 }
 #lightbox p {
+  flex-shrink: 0;
   font-size: 10px;
-  margin-top: 8px;
+  margin: 2px 0 0;
 }
 #toast {
   position: fixed;
