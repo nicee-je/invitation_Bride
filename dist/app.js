@@ -136,7 +136,7 @@ function renderPhoto() {
   img.src = galleryPhotos[activePhoto];
   img.alt = `웨딩앨범 사진 ${activePhoto + 1}`;
   $("#photo-index").textContent =
-    `${activePhoto + 1}/${galleryPhotos.length}`;
+    `${activePhoto + 1} / ${galleryPhotos.length}`;
 }
 function move(delta) {
   activePhoto =
