@@ -144,7 +144,7 @@ function renderPhoto() {
   const img = $("#large-photo");
   img.src = galleryPhotos[activePhoto];
   img.alt = `웨딩앨범 사진 ${activePhoto + 1}`;
-  $("#photo-index").textContent =
+  $("#photo-index span").textContent =
     `${activePhoto + 1} / ${galleryPhotos.length}`;
 }
 function move(delta) {
@@ -270,7 +270,7 @@ $("#kakao-share").onclick = async () => {
         content: {
           title: "최윤석 ♥ 김조은 결혼합니다",
           description: "2027년 2월 13일 토요일 오후 5시 · 더채플앳 대치 1F",
-          imageUrl: new URL(config.photos[0], location.href).href,
+          imageUrl: new URL(config.photos[1], location.href).href,
           link: { mobileWebUrl: url, webUrl: url },
         },
         buttons: [

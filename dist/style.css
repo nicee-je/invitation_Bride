@@ -112,7 +112,7 @@ h1 {
 }
 .hero-photo {
   position: relative;
-  height: calc(100dvh - var(--bottom-nav-height));
+  height: calc(100svh - var(--bottom-nav-height));
   margin: 0;
   overflow: hidden;
   background: #1d1d1d;
@@ -908,6 +908,10 @@ dialog p {
   font-size: 16px;
   line-height: 1.2;
   pointer-events: none;
+}
+#photo-index span {
+  display: inline-block;
+  transform: scale(0.75);
 }
 .photo-nav {
   position: absolute;
