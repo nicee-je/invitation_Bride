@@ -14,8 +14,6 @@ window.WEDDING = {
       role: "신랑",
       name: "최윤석",
       phone: "01099092484",
-      bank: "국민은행",
-      account: "538401-04-118843",
     },
     {
       side: "groom",
@@ -34,6 +32,8 @@ window.WEDDING = {
       role: "신부",
       name: "김조은",
       phone: "01082212568",
+      bank: "국민은행",
+      account: "539701-04-009078",
     },
     {
       side: "bride",

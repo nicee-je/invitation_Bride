@@ -263,7 +263,7 @@ function createContactRow(p) {
     : `${p.side === "groom" ? "신랑" : "신부"} ${p.role}`;
   label.append(role, ` ${p.name}`);
   row.append(label);
-  if (p.role !== "신랑" || !p.phone) return row;
+  if (p.role !== "신부" || !p.phone) return row;
 
   const actions = document.createElement("div");
   actions.className = "contact-actions";
