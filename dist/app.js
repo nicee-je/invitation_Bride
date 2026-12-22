@@ -281,6 +281,13 @@ for (const [side, title, role] of [
   ["groom", "신랑 혼주", "신랑"],
   ["bride", "신부 혼주", "신부"],
 ]) {
+  if (side === "bride") {
+    const divider = document.createElement("div");
+    divider.className = "contact-divider";
+    divider.setAttribute("aria-hidden", "true");
+    divider.textContent = "♡";
+    $("#contacts").append(divider);
+  }
   const people = config.people.filter((person) => person.side === side);
   const couple = people.find((person) => person.role === role);
   if (couple) $("#contacts").append(createContactRow(couple));
