@@ -746,6 +746,25 @@ h1 {
   font-size: 14px;
   margin: 20px 0 35px;
 }
+.share-actions {
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: 10px;
+}
+#kakao-share {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #fee500;
+  color: #191919;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 500;
+}
+#kakao-share:active {
+  background: #f2da00;
+}
 .closing .outline {
   border-color: #c9cfbc;
 }

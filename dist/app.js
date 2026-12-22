@@ -40,10 +40,10 @@ function toast(message) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => $("#toast").classList.remove("show"), 3000);
 }
-async function copy(text) {
+async function copy(text, successMessage = "복사되었습니다.") {
   try {
     await navigator.clipboard.writeText(text);
-    toast("복사되었습니다.");
+    toast(successMessage);
   } catch {
     const field = document.createElement("textarea");
     field.value = text;
@@ -54,7 +54,7 @@ async function copy(text) {
     const ok = document.execCommand("copy");
     field.remove();
     toast(
-      ok ? "복사되었습니다." : "복사하지 못했습니다. 길게 눌러 복사해 주세요.",
+      ok ? successMessage : "복사하지 못했습니다. 길게 눌러 복사해 주세요.",
     );
   }
 }
@@ -238,7 +238,7 @@ for (const side of ["groom", "bride"]) {
     const label = document.createElement("div");
     label.append(`${person.role} ${person.name}`);
     row.append(label);
-    if (person.bank && person.account) {
+    if (person.side === "bride" && person.bank && person.account) {
       const small = document.createElement("small");
       small.textContent = `${person.bank} ${person.account}`;
       label.append(small);
@@ -263,7 +263,7 @@ function createContactRow(p) {
     : `${p.side === "groom" ? "신랑" : "신부"} ${p.role}`;
   label.append(role, ` ${p.name}`);
   row.append(label);
-  if (p.role !== "신부" || !p.phone) return row;
+  if (p.side !== "bride" || !p.phone) return row;
 
   const actions = document.createElement("div");
   actions.className = "contact-actions";
@@ -320,8 +320,10 @@ if (config.kakaoKey && !config.kakaoKey.startsWith("YOUR_")) {
   script.src = "https://t1.kakaocdn.net/kakao_js_sdk/2.8.4/kakao.min.js";
   document.head.append(script);
 }
+$("#copy-invitation").onclick = () =>
+  copy(config.invitationUrl, "청첩장 링크를 복사했어요.");
 $("#kakao-share").onclick = async () => {
-  const url = "https://invitation-bride.vercel.app/";
+  const url = new URL(config.invitationUrl).href;
   if (kakaoReady()) {
     try {
       Kakao.Share.sendDefault({
@@ -355,8 +357,7 @@ $("#kakao-share").onclick = async () => {
       if (e.name !== "AbortError") copy(url);
     }
   } else {
-    await copy(url);
-    toast("링크를 복사했어요. 카카오톡에 붙여넣어 주세요.");
+    await copy(url, "링크를 복사했어요. 카카오톡에 붙여넣어 주세요.");
   }
 };
 $("#naver").onclick = () => {

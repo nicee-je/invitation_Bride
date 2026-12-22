@@ -1,7 +1,8 @@
 // 실제 배포 전 사진, 전화번호, 계좌번호, 카카오 앱 키를 변경하세요.
 window.WEDDING = {
   demo: true,
-  kakaoKey: "2018d0b251381467159334cebb6060d8",
+  invitationUrl: "https://invitation-bride.vercel.app",
+  kakaoKey: "e275bcfb3d064ef0a23b870863c0692b",
   venue: {
     name: "더채플앳 대치 1F",
     address: "서울특별시 강남구 영동대로 318",
@@ -40,12 +41,16 @@ window.WEDDING = {
       role: "아버지",
       name: "김현덕",
       phone: "01080072560",
+      bank: "국민은행",
+      account: "852-21-0047-900",
     },
     {
       side: "bride",
       role: "어머니",
       name: "조천명",
       phone: "01080062560",
+      bank: "국민은행",
+      account: "772-21-0259-856",
     },
   ],
   // 갤러리 사진: assets/gallery/photo-01.jpg ~ photo-20.jpg를 실제 사진으로 교체하세요.
