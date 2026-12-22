@@ -898,16 +898,26 @@ dialog p {
   object-fit: cover;
   object-position: center;
 }
+.lightbox-stage img.is-landscape {
+  position: absolute;
+  top: 50%;
+  height: auto;
+  transform: translateY(-50%);
+  object-fit: contain;
+}
 #photo-index {
   position: absolute;
   z-index: 2;
   bottom: calc(12px + env(safe-area-inset-bottom));
-  left: 0;
-  right: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 52px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--olive);
   font-family: var(--eng);
-  font-size: 20px;
+  font-size: 16px;
   line-height: 1.2;
-  text-shadow: 0 1px 4px #000b;
   pointer-events: none;
 }
 .photo-nav {

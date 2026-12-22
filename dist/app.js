@@ -125,6 +125,10 @@ for (const event of ["play", "playing", "pause", "ended", "error"]) {
   music.addEventListener(event, updateMusicButton);
 }
 const galleryPhotos = config.photos.slice(0, 20);
+$("#large-photo").addEventListener("load", (event) => {
+  const img = event.currentTarget;
+  img.classList.toggle("is-landscape", img.naturalWidth > img.naturalHeight);
+});
 let activePhoto = 0,
   swipeStart = null;
 function renderPhoto() {
