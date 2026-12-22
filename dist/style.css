@@ -889,17 +889,20 @@ dialog p {
 }
 #lightbox {
   position: fixed;
-  inset: var(--visible-top, 0px) 0 auto;
+  inset: var(--lightbox-top, 0px) 0 auto;
   margin: 0;
   max-width: 100vw;
   width: 100vw;
-  height: var(--visible-height, 100dvh);
-  max-height: var(--visible-height, 100dvh);
+  height: var(--lightbox-height, 100svh);
+  max-height: var(--lightbox-height, 100svh);
   border-radius: 0;
   background: #20251f;
   color: white;
   padding: 0;
   overflow: hidden;
+}
+#lightbox::backdrop {
+  background: #20251f;
 }
 #lightbox[open] {
   display: block;

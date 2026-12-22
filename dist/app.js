@@ -22,8 +22,13 @@ function syncHeroPhotoHeight() {
     "--hero-photo-height",
     `${Math.max(0, viewportHeight - bottomNav.getBoundingClientRect().height)}px`,
   );
-  document.documentElement.style.setProperty("--visible-height", `${viewportHeight}px`);
-  document.documentElement.style.setProperty("--visible-top", `${viewport?.offsetTop || 0}px`);
+  const lightbox = $("#lightbox");
+  if (lightbox.open) {
+    const lockedHeight = Math.min(Number(lightbox.dataset.viewportHeight) || viewportHeight, viewportHeight);
+    lightbox.dataset.viewportHeight = lockedHeight;
+    document.documentElement.style.setProperty("--lightbox-height", `${lockedHeight}px`);
+    document.documentElement.style.setProperty("--lightbox-top", `${(viewport?.offsetTop || 0) + (viewportHeight - lockedHeight) / 2}px`);
+  }
 }
 window.addEventListener("resize", syncHeroPhotoHeight);
 window.visualViewport?.addEventListener("resize", syncHeroPhotoHeight);
@@ -168,6 +173,8 @@ $("#gallery-cover").onclick = () => {
   activePhoto = 0;
   renderPhoto();
   $("#lightbox").showModal();
+  $("#lightbox").dataset.viewportHeight = window.visualViewport?.height || window.innerHeight;
+  syncHeroPhotoHeight();
   if (music.paused) playMusic();
 };
 $("#photo-prev").onclick = () => move(-1);
@@ -202,6 +209,7 @@ for (const dialog of document.querySelectorAll("dialog")) {
     .querySelector(".close")
     ?.addEventListener("click", () => dialog.close());
   dialog.addEventListener("close", () => {
+    if (dialog.id === "lightbox") delete dialog.dataset.viewportHeight;
     document.body.style.overflow = document.querySelector("dialog[open]")
       ? "hidden"
       : "";
@@ -308,14 +316,14 @@ $("#kakao-share").onclick = async () => {
         content: {
           title: "최윤석 ♥ 김조은 결혼합니다",
           description: "2027년 2월 13일 토요일 오후 5시 · 더채플앳 대치 1F",
-          imageUrl: new URL(config.photos[13], url).href,
-          imageWidth: 1059,
+          imageUrl: new URL(config.photos[19], url).href,
+          imageWidth: 1054,
           imageHeight: 1600,
           link: { mobileWebUrl: url, webUrl: url },
         },
         buttons: [
           { title: "청첩장 보기", link: { mobileWebUrl: url, webUrl: url } },
-          { title: "위치 보기", link: { mobileWebUrl: `${url}#location`, webUrl: `${url}#location` } },
+          { title: "위치 보기", link: { mobileWebUrl: `${url}naver-map`, webUrl: `${url}naver-map` } },
         ],
       });
       return;

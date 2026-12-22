@@ -4,6 +4,13 @@
   "buildCommand": "",
   "installCommand": "",
   "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/naver-map",
+      "destination": "https://map.naver.com/p/search/%EB%8D%94%EC%B1%84%ED%94%8C%EC%95%B3%EB%8C%80%EC%B9%98",
+      "permanent": false
+    }
+  ],
   "git": {
     "deploymentEnabled": {
       "main": true,
