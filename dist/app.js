@@ -49,7 +49,11 @@ for (let day = 1; day <= 28; day++) {
   if (day % 7 === 0) cell.classList.add("sunday");
   if (day === 13) {
     cell.classList.add("wedding");
-    cell.setAttribute("aria-label", "2월 13일 토요일, 결혼식");
+    cell.setAttribute("aria-label", "2월 13일 토요일, 결혼식 오후 5:00");
+    const time = document.createElement("small");
+    time.className = "wedding-time";
+    time.textContent = "오후 5:00";
+    cell.append(time);
   }
   $("#calendar-days").append(cell);
 }
@@ -100,15 +104,35 @@ $("#calendar-save").onclick = () => {
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 };
+const music = $("#wedding-music");
+const musicToggle = $("#music-toggle");
+function updateMusicButton() {
+  const playing = !music.paused && !music.ended;
+  musicToggle.setAttribute("aria-pressed", String(playing));
+  musicToggle.setAttribute("aria-label", playing ? "배경 음악 일시정지" : "배경 음악 재생");
+}
+function playMusic() {
+  music.play().catch(() => {
+    updateMusicButton();
+    toast("음악을 재생하지 못했어요. 재생 버튼을 다시 눌러 주세요.");
+  });
+}
+musicToggle.onclick = () => {
+  if (music.paused) playMusic();
+  else music.pause();
+};
+for (const event of ["play", "playing", "pause", "ended", "error"]) {
+  music.addEventListener(event, updateMusicButton);
+}
 const galleryPhotos = config.photos.slice(0, 20);
 let activePhoto = 0,
   swipeStart = null;
 function renderPhoto() {
   const img = $("#large-photo");
   img.src = galleryPhotos[activePhoto];
-  img.alt = `웨딩앨범 샘플 사진 ${activePhoto + 1}`;
+  img.alt = `웨딩앨범 사진 ${activePhoto + 1}`;
   $("#photo-index").textContent =
-    `${activePhoto + 1} / ${galleryPhotos.length}`;
+    `${activePhoto + 1}/${galleryPhotos.length}`;
 }
 function move(delta) {
   activePhoto =
@@ -121,7 +145,10 @@ $("#gallery-cover").onclick = () => {
   activePhoto = 0;
   renderPhoto();
   $("#lightbox").showModal();
+  if (music.paused) playMusic();
 };
+$("#photo-prev").onclick = () => move(-1);
+$("#photo-next").onclick = () => move(1);
 $(".lightbox-stage").addEventListener(
   "touchstart",
   (e) => {

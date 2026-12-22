@@ -299,7 +299,7 @@ h1 {
 }
 #calendar-days span {
   position: relative;
-  height: 39px;
+  height: 56px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -323,6 +323,15 @@ h1 {
   transform: translate(-50%, -50%);
   border-radius: 50%;
   background: var(--olive);
+}
+#calendar-days .wedding-time {
+  position: absolute;
+  top: calc(50% + 20px);
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--olive);
+  font-size: 9px;
+  white-space: nowrap;
 }
 #calendar-days .sunday,
 .week span:first-child {
@@ -372,6 +381,71 @@ h1 {
 }
 .gallery-section .eyebrow {
   color: var(--olive);
+}
+.music-player {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(100%, 300px);
+  margin: 28px auto 0;
+  padding: 8px 14px 8px 8px;
+  border: 1px solid #d5d8c9;
+  border-radius: 32px;
+}
+#music-toggle {
+  display: grid;
+  place-items: center;
+  flex: 0 0 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--olive);
+  color: white;
+}
+#music-toggle svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+#music-toggle .music-pause,
+#music-toggle[aria-pressed="true"] .music-play {
+  display: none;
+}
+#music-toggle[aria-pressed="true"] .music-pause {
+  display: block;
+}
+.music-track {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-align: left;
+  font-size: 12px;
+}
+.music-track-scroll {
+  display: flex;
+  width: max-content;
+  animation: music-scroll-right 14s linear infinite;
+}
+.music-track-scroll span {
+  flex-shrink: 0;
+  padding-right: 48px;
+  white-space: nowrap;
+}
+@keyframes music-scroll-right {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+.music-credit {
+  display: block;
+  margin-top: 8px;
+  font-size: 9px;
+  color: var(--muted);
+}
+.music-credit a {
+  text-underline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .music-track-scroll { animation: none; }
 }
 .gallery {
   width: min(100%, 360px);
@@ -777,6 +851,9 @@ dialog p {
   font-size: 11px;
 }
 #lightbox {
+  position: fixed;
+  inset: 0;
+  margin: 0;
   max-width: 100vw;
   width: 100vw;
   height: 100dvh;
@@ -784,46 +861,80 @@ dialog p {
   border-radius: 0;
   background: #20251f;
   color: white;
-  padding: calc(56px + env(safe-area-inset-top)) 0
-    calc(12px + env(safe-area-inset-bottom));
+  padding: 0;
+  overflow: hidden;
 }
 #lightbox[open] {
-  display: flex;
-  flex-direction: column;
+  display: block;
 }
 #lightbox .close {
-  top: calc(8px + env(safe-area-inset-top));
+  top: env(safe-area-inset-top, 0px);
+  right: env(safe-area-inset-right, 0px);
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 56px;
+  padding: 0;
   color: white;
   font-size: 32px;
   outline: none;
+  text-shadow: 0 1px 4px #000b;
 }
 #lightbox .close span {
   display: inline-block;
   transform: scale(0.75);
 }
 .lightbox-stage {
-  position: relative;
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  align-items: center;
+  position: absolute;
+  inset: 0;
   touch-action: pan-y;
 }
 .lightbox-stage img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
 #photo-index {
-  flex-shrink: 0;
+  position: absolute;
+  z-index: 2;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  left: 0;
+  right: 0;
   font-family: var(--eng);
-  font-size: 23px;
-  margin-top: 8px;
+  font-size: 20px;
+  line-height: 1.2;
+  text-shadow: 0 1px 4px #000b;
+  pointer-events: none;
 }
-#lightbox p {
-  flex-shrink: 0;
-  font-size: 10px;
-  margin: 2px 0 0;
+.photo-nav {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 64px;
+  padding: 0;
+  color: white;
+  background: none;
+}
+.photo-nav svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 1px 2px #000b);
+}
+#photo-prev {
+  left: env(safe-area-inset-left, 0px);
+}
+#photo-next {
+  right: env(safe-area-inset-right, 0px);
 }
 #toast {
   position: fixed;

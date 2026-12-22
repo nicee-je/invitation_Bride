@@ -19,9 +19,9 @@
       content="https://yunseok-joeun-20270213.redchub12.chatgpt.site/assets/main.jpg"
     />
     <meta property="og:type" content="website" />
-    <link rel="stylesheet" href="style.css?v=travel-16" />
+    <link rel="stylesheet" href="style.css?v=music-gallery-21" />
     <script src="config.js?v=gallery-20" defer></script>
-    <script src="app.js?v=gallery-first-17" defer></script>
+    <script src="app.js?v=music-gallery-21" defer></script>
   </head>
   <body>
     <main id="invitation">
@@ -102,6 +102,24 @@
             </button>
           </div>
         </div>
+        <div class="music-player" role="group" aria-label="배경 음악">
+          <button id="music-toggle" aria-label="배경 음악 재생" aria-pressed="false">
+            <svg class="music-play" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z" /></svg>
+            <svg class="music-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z" /></svg>
+          </button>
+          <div class="music-track" aria-label="Dream Culture — Kevin MacLeod">
+            <div class="music-track-scroll" aria-hidden="true">
+              <span>Dream Culture — Kevin MacLeod</span>
+              <span>Dream Culture — Kevin MacLeod</span>
+            </div>
+          </div>
+        </div>
+        <small class="music-credit">
+          Music by <a href="https://www.incompetech.com/music/royalty-free/index.html?isrc=USUAN1300046" target="_blank" rel="noopener">Kevin MacLeod</a>
+          · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>
+          · <a href="https://commons.wikimedia.org/wiki/File:Kevin_MacLeod_-_Dream_Culture.ogg" target="_blank" rel="noopener">원본 · MP3 변환</a>
+        </small>
+        <audio id="wedding-music" src="assets/audio/dream-culture.mp3" preload="none" loop></audio>
       </section>
       <section class="location-section" id="location">
         <p class="eyebrow">LOCATION</p>
@@ -196,8 +214,13 @@
       <div class="lightbox-stage">
         <img id="large-photo" alt="" />
       </div>
+      <button id="photo-prev" class="photo-nav" aria-label="이전 사진">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg>
+      </button>
+      <button id="photo-next" class="photo-nav" aria-label="다음 사진">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+      </button>
       <div id="photo-index" aria-live="polite"></div>
-      <p>좌우로 밀어 사진을 넘겨보세요</p>
     </dialog>
     <div id="toast" role="status" aria-live="polite"></div>
   </body>
