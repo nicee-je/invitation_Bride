@@ -241,7 +241,6 @@ config.people.forEach((p) => {
 });
 $("#contact-open").onclick = () => $("#contact-dialog").showModal();
 $("#copy-address").onclick = () => copy(config.venue.address);
-$("#copy-link").onclick = () => copy(location.href.split("#")[0]);
 function kakaoReady() {
   if (!config.kakaoKey || config.kakaoKey.startsWith("YOUR_")) return false;
   if (!window.Kakao) return false;

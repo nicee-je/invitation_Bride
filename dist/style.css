@@ -435,15 +435,6 @@ h1 {
   from { left: 0; transform: translateX(-100%); }
   to { left: 100%; transform: translateX(0); }
 }
-.music-credit {
-  display: block;
-  margin-top: 8px;
-  font-size: 9px;
-  color: var(--muted);
-}
-.music-credit a {
-  text-underline-offset: 2px;
-}
 @media (prefers-reduced-motion: reduce) {
   .music-track-scroll { animation: none; left: 0; transform: none; }
 }
@@ -748,15 +739,6 @@ h1 {
   font-size: 14px;
   margin: 20px 0 35px;
 }
-.share-button {
-  display: block;
-  width: 100%;
-  background: #f6dc59;
-  border-radius: 4px;
-  padding: 14px;
-  font-size: 12px;
-  margin-bottom: 9px;
-}
 .closing .outline {
   border-color: #c9cfbc;
 }
@@ -915,7 +897,7 @@ dialog p {
   padding: 5px 12px;
   border-radius: 999px;
   background: var(--olive);
-  font-family: var(--eng);
+  font-family: inherit;
   font-size: 16px;
   line-height: 1.2;
   pointer-events: none;
