@@ -321,7 +321,7 @@ if (config.kakaoKey && !config.kakaoKey.startsWith("YOUR_")) {
   document.head.append(script);
 }
 $("#kakao-share").onclick = async () => {
-  const url = "https://invitation-joeun.vercel.app/";
+  const url = "https://invitation-bride.vercel.app/";
   if (kakaoReady()) {
     try {
       Kakao.Share.sendDefault({
