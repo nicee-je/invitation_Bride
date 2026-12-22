@@ -5,6 +5,15 @@ document.addEventListener("keydown", (event) => {
 });
 const config = window.WEDDING;
 const $ = (s) => document.querySelector(s);
+const bottomNav = $(".bottom-nav");
+function syncBottomNavHeight() {
+  document.documentElement.style.setProperty(
+    "--bottom-nav-height",
+    `${bottomNav.getBoundingClientRect().height}px`,
+  );
+}
+new ResizeObserver(syncBottomNavHeight).observe(bottomNav);
+syncBottomNavHeight();
 let toastTimer;
 function toast(message) {
   $("#toast").textContent = message;
