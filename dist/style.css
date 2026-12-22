@@ -385,26 +385,26 @@ h1 {
 .music-player {
   display: flex;
   align-items: center;
-  gap: 6px;
-  width: min(100%, 240px);
-  margin: 28px auto 0;
-  padding: 4px 10px 4px 4px;
+  gap: 4px;
+  width: min(100%, 176px);
+  margin: 20px auto 0;
+  padding: 3px 8px 3px 3px;
   border: 1px solid #d5d8c9;
   border-radius: 32px;
 }
 #music-toggle {
   display: grid;
   place-items: center;
-  flex: 0 0 40px;
-  height: 40px;
+  flex: 0 0 24px;
+  height: 24px;
   padding: 0;
   border-radius: 50%;
   background: var(--olive);
   color: white;
 }
 #music-toggle svg {
-  width: 18px;
-  height: 18px;
+  width: 12px;
+  height: 12px;
   fill: currentColor;
 }
 #music-toggle .music-pause,
@@ -419,21 +419,21 @@ h1 {
   min-width: 0;
   overflow: hidden;
   text-align: left;
-  font-size: 11px;
+  font-size: 10px;
 }
 .music-track-scroll {
+  position: relative;
   display: flex;
   width: max-content;
   animation: music-scroll-right 14s linear infinite;
 }
 .music-track-scroll span {
   flex-shrink: 0;
-  padding-right: 48px;
   white-space: nowrap;
 }
 @keyframes music-scroll-right {
-  from { transform: translateX(-50%); }
-  to { transform: translateX(0); }
+  from { left: 0; transform: translateX(-100%); }
+  to { left: 100%; transform: translateX(0); }
 }
 .music-credit {
   display: block;
@@ -445,7 +445,7 @@ h1 {
   text-underline-offset: 2px;
 }
 @media (prefers-reduced-motion: reduce) {
-  .music-track-scroll { animation: none; }
+  .music-track-scroll { animation: none; left: 0; transform: none; }
 }
 .gallery {
   width: min(100%, 360px);
