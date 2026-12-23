@@ -1,5 +1,9 @@
 "use strict";
 document.addEventListener("contextmenu", (event) => event.preventDefault());
+for (const image of document.images) image.draggable = false;
+document.addEventListener("dragstart", (event) => {
+  if (event.target instanceof HTMLImageElement) event.preventDefault();
+});
 document.addEventListener("keydown", (event) => {
   if (event.key === "F12") event.preventDefault();
 });
